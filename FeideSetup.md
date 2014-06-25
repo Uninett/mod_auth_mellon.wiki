@@ -2,16 +2,15 @@
 
 ## Introduction
 
-This document is a short howto for configuring mod_mellon for use with Feide.
+This document is a short howto for configuring mod_auth_mellon for use with Feide.
 
-## Installing mod_mellon
+## Installing mod_auth_mellon
 
-First you need to install mod_mellon. If you are running Debian Lenny, you can download precompiled packages. Otherwise you will need to download and compile the source.
-Refer to the [README](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/README) file for more information.
+First you need to install mod_auth_mellon. For Debian Wheezy it is available in the wheezy-backports repository. It may also be available in the repositories of other Linux distributions. Refer to the [README](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/README) file for information about building it from source.
 
 ## Creating metadata
 
-mod_mellon requires metadata for your service provider.
+mod_auth_mellon requires metadata for your service provider.
 To create this metadata, you can use a script:
 
  * [mellon_create_metadata.sh](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/mellon_create_metadata.sh)
@@ -19,7 +18,7 @@ To create this metadata, you can use a script:
 This script takes in two options:
 
  * The entity ID, which identifies your service.
- * The base URL to the endpoints for mod_mellon.
+ * The base URL to the endpoints for mod_auth_mellon.
 
 Example:
 ```
@@ -54,14 +53,14 @@ a2enmod auth_mellon
 
 Otherwise, you will need to add the configuration to the Apache configuration file yourself. Refer to the global configuration example in the [README](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/README) file.
 
-## Configuring mod_mellon
+## Configuring mod_auth_mellon
 
-This configuration assumes that you want to provide attributes from mod_mellon to all scripts on your server, while only triggering authentication if the user accesses /auth_mellon.php.
+This configuration assumes that you want to provide attributes from mod_auth_mellon to all scripts on your server, while only triggering authentication if the user accesses `https://sp.example.org/auth_mellon.php`.
 
 ```
 # This is a server-wide configuration that will add information from the Mellon session to all requests.
 <Location />
-    # Add information from the auth_mellon session to the request.
+    # Add information from the mod_auth_mellon session to the request.
     MellonEnable "info"
 
     # Configure the SP metadata
@@ -89,7 +88,7 @@ This configuration assumes that you want to provide attributes from mod_mellon t
 
 ## Sending metadata to Feide
 
-After you have configured mod_mellon, you should send the metadata file you created (i.e. the .xml-file) to Feide at support@feide.no. You should also include a list of the attributes that your service requires. See the [list of available attributes](https://www.feide.no/attributelist).
+After you have configured mod_auth_mellon, you should send the metadata file you created (i.e. the .xml-file) to Feide at support@feide.no. You should also include a list of the attributes that your service requires. See the [list of available attributes](https://www.feide.no/attributelist).
 
 When Feide has added your metadata, you should be able to test authentication by accessing:
 
@@ -97,9 +96,9 @@ When Feide has added your metadata, you should be able to test authentication by
 
 You should be redirected to the login page on the IdP. After authentication, you should be redirected back to the original URL.
 
-## Retrieving attributes from mod_mellon
+## Retrieving attributes from mod_auth_mellon
 
-mod_mellon will add the attributes of the user to the environment sent to scripts.
+mod_auth_mellon will add the attributes of the user to the environment sent to scripts.
 In PHP you can access the variables like this:
 
 ```
@@ -110,26 +109,25 @@ foreach($_SERVER as $key=>$value) {
     echo($key . '=' . $value . "\r\n");
   }
 }
-?>
 ```
 
 ## Manual login
 
-To start a login operation manually, you can use the mod_mellon login endpoint.
+To start a login operation manually, you can use the mod_auth_mellon login endpoint.
 
   https://sp.example.org/mellon/login?ReturnTo=/index.html
 
 The `ReturnTo` parameter is the URL the user should be sent to after logging in.
-See the README file for more details.
+See the [README](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/README) file for more details.
 
 ## Logout
 
-To start a logout operation, you need to send the user the mod_mellon logout endpoint.
+To start a logout operation, you need to send the user the mod_auth_mellon logout endpoint.
 
   https://sp.example.org/mellon/logout?ReturnTo=/logged_out.html
 
 The `ReturnTo` parameter is the URL the user should be sent to after logging out.
 
 You should also remember that the user can be logged out by the IdP.
-To handle this, you should check that the user has a valid mellon session for each request.
+To handle this, you should check that the user has a valid mod_auth_mellon session for each request.
 This can be done by checking whether the MELLON_NAME_ID variable is set.
