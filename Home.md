@@ -10,9 +10,11 @@ mod_auth_mellon is an Apache module for performing SAML 2.0 authentication on a 
 
 ## Packages
 
-Thijs Kinkhorst maintains Debian packages of mod_auth_mellon. They can be downloaded here:  
-[Debian Squeeze](http://non-gnu.uvt.nl/debian/squeeze/libapache2-mod-auth-mellon/)  
-[Debian Wheezy](http://non-gnu.uvt.nl/debian/wheezy/libapache2-mod-auth-mellon/)
+Thijs Kinkhorst maintains Debian packages of mod_auth_mellon. It can be 
+installed with:
+```
+apt-get install libapache2-mod-auth-mellon
+```
 
 Benjamin Dauvergne is hosting packages for CentOS and Red Hat Enterprise Linux here:  
 http://dev.entrouvert.org/redhat/
