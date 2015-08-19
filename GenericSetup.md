@@ -40,7 +40,7 @@ Next, you need to add the metadata for your IdP to your service provider. You sh
 
 If you are installing from a Debian package, you can enable the module by running
 ```
-a2enmod auth_mellon
+a2enmod auth_mellon authn_core authz_user
 ```
 
 Otherwise, you will need to add the configuration to the Apache configuration file yourself. Refer to the global configuration example in the [README](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/README) file.
