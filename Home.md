@@ -4,7 +4,7 @@ mod_auth_mellon is an Apache module for performing SAML 2.0 authentication on a 
 
 ## Documentation
 
-[README file](https://raw.githubusercontent.com/UNINETT/mod_auth_mellon/master/README)  
+[README file](https://github.com/UNINETT/mod_auth_mellon/blob/master/README.md)  
 [Generic setup instructions that should be applicable to any IdP](GenericSetup)  
 [Installation of mod_mellon for Feide](FeideSetup)
 
